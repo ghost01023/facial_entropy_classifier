@@ -1,0 +1,14 @@
+Rust runtime
+============
+
+Install Rust 1.92 or newer, Cargo, a MySQL server, and FFmpeg development
+libraries. No Python or micromamba environment is required.
+
+From the project root, run:
+
+    ./run.sh
+
+The first launch downloads the InsightFace buffalo_l model package (about
+275 MB) and caches it outside the repository. The model package is licensed
+for non-commercial use only. Keep the application and its generated face
+embeddings within the terms of that license.

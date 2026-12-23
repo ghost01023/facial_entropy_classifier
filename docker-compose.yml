@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+      MARIADB_DATABASE: criminal_recognizer
+      MARIADB_USER: crim_user
+      MARIADB_ALLOW_EMPTY_PASSWORD: "yes"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mysql://crim_user:@db:3306/criminal_recognizer
+      DISPLAY: ${DISPLAY:-:0}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-}
+      XDG_RUNTIME_DIR: /tmp/xdg
+    volumes:
+      - model_cache:/root/.cache/criminal-face-recog
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME:-/tmp}:/host_home:ro
+    network_mode: bridge
+    links:
+      - db:db
+
+volumes:
+  db_data:
+  model_cache:
