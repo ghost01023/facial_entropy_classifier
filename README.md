@@ -2,7 +2,7 @@
 
 ## Preview
 
-<!-- Embed preview video here -->
+https://github.com/user-attachments/assets/283d479e-c49b-48ae-bcff-ffaa5e3511e5
 
 ## Overview
 
